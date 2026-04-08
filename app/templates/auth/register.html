@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4 class="mb-3">Register</h4>
+                <form method="post">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Role</label>
+                            <select class="form-select" name="role" required>
+                                <option value="student">Student</option>
+                                <option value="company">Company</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Name</label>
+                            <input class="form-control" name="name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" name="email" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" name="password" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Branch (students)</label>
+                            <input class="form-control" name="branch">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone (students)</label>
+                            <input class="form-control" name="phone">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Company Name (companies)</label>
+                            <input class="form-control" name="company_name">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">HR Contact (companies)</label>
+                            <input class="form-control" name="hr_contact">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Website (companies)</label>
+                            <input class="form-control" name="website">
+                        </div>
+                    </div>
+                    <button class="btn btn-success mt-3">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

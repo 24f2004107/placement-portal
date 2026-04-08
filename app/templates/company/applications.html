@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Applications - {{ drive.job_title }}</h3>
+<table class="table table-striped">
+    <thead><tr><th>Student</th><th>Branch</th><th>CGPA</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+    {% for a in applications %}
+    <tr>
+        <td>{{ a.student.user.name }}</td>
+        <td>{{ a.student.branch }}</td>
+        <td>{{ a.student.cgpa }}</td>
+        <td>{{ a.status }}</td>
+        <td>
+            <form method="post" action="{{ url_for('company.update_application_status', application_id=a.id) }}" class="d-flex gap-2">
+                <select class="form-select form-select-sm" name="status" required>
+                    <option value="shortlisted">Shortlisted</option>
+                    <option value="selected">Selected</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+                <button class="btn btn-sm btn-primary">Update</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

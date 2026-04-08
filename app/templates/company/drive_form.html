@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="glass-card p-5">
+            <h3 class="fw-bold mb-4">{{ 'Edit' if drive else 'Post' }} a Placement Drive</h3>
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label text-muted fw-medium">Job Title</label>
+                    <input class="form-control" name="job_title" value="{{ drive.job_title if drive else '' }}" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label text-muted fw-medium">Job Description</label>
+                    <textarea class="form-control" name="job_description" rows="4" required>{{ drive.job_description if drive else '' }}</textarea>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label text-muted fw-medium">Eligibility Criteria</label>
+                        <textarea class="form-control" name="eligibility_criteria" rows="3" required>{{ drive.eligibility_criteria if drive else '' }}</textarea>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label text-muted fw-medium">Application Deadline</label>
+                        <input type="date" class="form-control" name="application_deadline" value="{{ drive.application_deadline if drive else '' }}" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label text-muted fw-medium">Required Skills <small>(Type and press Enter or Comma)</small></label>
+                    <div class="tag-input-container" id="skillsContainer">
+                        <input type="text" class="tag-input-field" id="skillInput" placeholder="e.g. Java, AWS, Communication...">
+                    </div>
+                    <!-- Hidden input to store comma-separated skills for the backend -->
+                    <input type="hidden" name="required_skills" id="hiddenSkills" value="{{ drive.required_skills if drive and drive.required_skills else '' }}">
+                </div>
+
+                <button class="btn btn-primary px-5 py-2 rounded-pill fw-medium">{{ 'Update Drive' if drive else 'Post Job' }}</button>
+                <a href="{{ url_for('company.dashboard') }}" class="btn btn-light rounded-pill px-4 ms-2">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const skillInput = document.getElementById("skillInput");
+        const skillsContainer = document.getElementById("skillsContainer");
+        const hiddenSkills = document.getElementById("hiddenSkills");
+        let skills = hiddenSkills.value ? hiddenSkills.value.split(",").filter(s => s.trim() !== '') : [];
+
+        function renderTags() {
+            document.querySelectorAll('.tag-badge').forEach(e => e.remove());
+            
+            skills.forEach((skill, index) => {
+                const badge = document.createElement("span");
+                badge.className = "tag-badge";
+                badge.innerHTML = `${skill} <span class="remove-tag" data-index="${index}">&times;</span>`;
+                skillsContainer.insertBefore(badge, skillInput);
+            });
+            
+            hiddenSkills.value = skills.join(",");
+        }
+
+        // Render initial tags if it's an edit form
+        renderTags();
+
+        skillInput.addEventListener("keydown", function(e) {
+            if (e.key === "Enter" || e.key === ",") {
+                e.preventDefault();
+                const value = skillInput.value.trim().replace(/,/g, '');
+                if (value && !skills.includes(value)) {
+                    skills.push(value);
+                    skillInput.value = "";
+                    renderTags();
+                }
+            } else if (e.key === "Backspace" && skillInput.value === "" && skills.length > 0) {
+                skills.pop();
+                renderTags();
+            }
+        });
+
+        skillsContainer.addEventListener("click", function(e) {
+            if (e.target.classList.contains("remove-tag")) {
+                const index = e.target.getAttribute("data-index");
+                skills.splice(index, 1);
+                renderTags();
+            } else {
+                skillInput.focus();
+            }
+        });
+    });
+</script>
+{% endblock %}

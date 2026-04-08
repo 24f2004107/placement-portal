@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="glass-card p-5">
+            <h3 class="fw-bold mb-4">Student Profile</h3>
+            <form method="post" enctype="multipart/form-data">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label text-muted fw-medium">Branch/Major</label>
+                        <input class="form-control" name="branch" value="{{ student.branch or '' }}">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label text-muted fw-medium">Phone Number</label>
+                        <input class="form-control" name="phone" value="{{ student.phone or '' }}">
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label text-muted fw-medium">Cumulative GPA (CGPA)</label>
+                        <input type="number" step="0.01" class="form-control" name="cgpa" value="{{ student.cgpa or '' }}">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label text-muted fw-medium">Resume (PDF only)</label>
+                        <input type="file" class="form-control" name="resume" accept=".pdf">
+                        {% if student.resume_filename %}
+                            <small class="text-success mt-1 d-block"><i class="bi bi-check-circle"></i> Uploaded: <a href="{{ url_for('static', filename='uploads/' + student.resume_filename) }}" target="_blank" class="text-decoration-none fw-medium">{{ student.resume_filename }}</a></small>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label text-muted fw-medium">Your Skills <small>(Type and press Enter or Comma)</small></label>
+                    <div class="tag-input-container" id="skillsContainer">
+                        <input type="text" class="tag-input-field" id="skillInput" placeholder="e.g. Python, React, Leadership...">
+                    </div>
+                    <!-- Hidden input to store comma-separated skills for the backend -->
+                    <input type="hidden" name="skills" id="hiddenSkills" value="{{ student.skills if student.skills else '' }}">
+                </div>
+
+                <button class="btn btn-primary px-5 py-2 rounded-pill fw-medium">Save Profile</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const skillInput = document.getElementById("skillInput");
+        const skillsContainer = document.getElementById("skillsContainer");
+        const hiddenSkills = document.getElementById("hiddenSkills");
+        let skills = hiddenSkills.value ? hiddenSkills.value.split(",").filter(s => s.trim() !== '') : [];
+
+        function renderTags() {
+            document.querySelectorAll('.tag-badge').forEach(e => e.remove());
+            
+            skills.forEach((skill, index) => {
+                const badge = document.createElement("span");
+                badge.className = "tag-badge";
+                badge.innerHTML = `${skill} <span class="remove-tag" data-index="${index}">&times;</span>`;
+                skillsContainer.insertBefore(badge, skillInput);
+            });
+            
+            hiddenSkills.value = skills.join(",");
+        }
+
+        // Initial render
+        renderTags();
+
+        skillInput.addEventListener("keydown", function(e) {
+            if (e.key === "Enter" || e.key === ",") {
+                e.preventDefault();
+                const value = skillInput.value.trim().replace(/,/g, '');
+                if (value && !skills.includes(value)) {
+                    skills.push(value);
+                    skillInput.value = "";
+                    renderTags();
+                }
+            } else if (e.key === "Backspace" && skillInput.value === "" && skills.length > 0) {
+                skills.pop();
+                renderTags();
+            }
+        });
+
+        skillsContainer.addEventListener("click", function(e) {
+            if (e.target.classList.contains("remove-tag")) {
+                const index = e.target.getAttribute("data-index");
+                skills.splice(index, 1);
+                renderTags();
+            } else {
+                skillInput.focus();
+            }
+        });
+    });
+</script>
+{% endblock %}

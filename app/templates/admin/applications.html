@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Applications</h3>
+<table class="table table-hover">
+    <thead><tr><th>ID</th><th>Student</th><th>Company</th><th>Drive</th><th>Date</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for a in applications %}
+    <tr>
+        <td>{{ a.id }}</td>
+        <td>{{ a.student.user.name }}</td>
+        <td>{{ a.drive.company.company_name }}</td>
+        <td>{{ a.drive.job_title }}</td>
+        <td>{{ a.application_date.strftime('%Y-%m-%d') }}</td>
+        <td>{{ a.status }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

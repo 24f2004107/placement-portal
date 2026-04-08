@@ -1,0 +1,157 @@
+:root {
+    --primary-color: #4F46E5; /* Indigo */
+    --secondary-color: #EC4899; /* Pink */
+    --accent-color: #8B5CF6; /* Violet */
+    --bg-color: #F9FAFB;
+    --text-color: #111827;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.3);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Navbar */
+.premium-navbar {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.navbar-nav .nav-link {
+    color: #4B5563;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--primary-color);
+}
+
+/* Glass Cards */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 1rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    border: none;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+    background: linear-gradient(135deg, #4338CA, #7C3AED);
+}
+
+/* Form Controls */
+.form-control, .form-select {
+    border-radius: 0.75rem;
+    border: 1px solid #D1D5DB;
+    padding: 0.75rem 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+/* Layout additions */
+.hero-section {
+    padding: 6rem 0;
+    text-align: center;
+    position: relative;
+}
+
+/* Floating Shapes Background */
+.bg-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    opacity: 0.5;
+}
+
+.shape-1 {
+    top: -10%; left: -10%;
+    width: 400px; height: 400px;
+    background: var(--primary-color);
+}
+.shape-2 {
+    bottom: -10%; right: -10%;
+    width: 300px; height: 300px;
+    background: var(--secondary-color);
+}
+
+/* Tags Styling */
+.tag-input-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border: 1px solid #D1D5DB;
+    border-radius: 0.75rem;
+    background: white;
+    min-height: 48px;
+    cursor: text;
+}
+
+.tag-badge {
+    background: var(--primary-color);
+    color: white;
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.tag-badge span.remove-tag {
+    margin-left: 0.5rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.tag-badge span.remove-tag:hover {
+    color: #FCA5A5;
+}
+
+.tag-input-field {
+    border: none;
+    outline: none;
+    flex-grow: 1;
+    min-width: 150px;
+    background: transparent;
+}

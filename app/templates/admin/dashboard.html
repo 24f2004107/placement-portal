@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Admin Dashboard</h3>
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card p-3"><strong>Students:</strong> {{ stats.students }}</div></div>
+    <div class="col-md-3"><div class="card p-3"><strong>Companies:</strong> {{ stats.companies }}</div></div>
+    <div class="col-md-3"><div class="card p-3"><strong>Drives:</strong> {{ stats.drives }}</div></div>
+    <div class="col-md-3"><div class="card p-3"><strong>Applications:</strong> {{ stats.applications }}</div></div>
+</div>
+<div class="row g-4">
+    <div class="col-md-6">
+        <h5>Pending Companies</h5>
+        <ul class="list-group">
+            {% for c in pending_companies %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ c.company_name }}
+                <div>
+                    <form method="post" action="{{ url_for('admin.company_approval', company_id=c.id, status='approved') }}" class="d-inline"><button class="btn btn-sm btn-success">Approve</button></form>
+                    <form method="post" action="{{ url_for('admin.company_approval', company_id=c.id, status='rejected') }}" class="d-inline"><button class="btn btn-sm btn-danger">Reject</button></form>
+                </div>
+            </li>
+            {% else %}<li class="list-group-item">No pending companies.</li>{% endfor %}
+        </ul>
+    </div>
+    <div class="col-md-6">
+        <h5>Pending Drives</h5>
+        <ul class="list-group">
+            {% for d in pending_drives %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ d.job_title }} ({{ d.company.company_name }})
+                <div>
+                    <form method="post" action="{{ url_for('admin.drive_status', drive_id=d.id, status='approved') }}" class="d-inline"><button class="btn btn-sm btn-success">Approve</button></form>
+                    <form method="post" action="{{ url_for('admin.drive_status', drive_id=d.id, status='rejected') }}" class="d-inline"><button class="btn btn-sm btn-danger">Reject</button></form>
+                </div>
+            </li>
+            {% else %}<li class="list-group-item">No pending drives.</li>{% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

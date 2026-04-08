@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Student Dashboard</h3>
+<h5>Approved Drives</h5>
+<table class="table table-bordered mb-4">
+    <thead><tr><th>Company</th><th>Job Title</th><th>Deadline</th><th>Action</th></tr></thead>
+    <tbody>
+    {% for d in approved_drives %}
+    <tr>
+        <td>{{ d.company.company_name }}</td>
+        <td>{{ d.job_title }}</td>
+        <td>{{ d.application_deadline }}</td>
+        <td>
+            {% if d.id in applied_drive_ids %}
+                <button class="btn btn-sm btn-secondary" disabled>Already Applied</button>
+            {% else %}
+                <form method="post" action="{{ url_for('student.apply_drive', drive_id=d.id) }}">
+                    <button class="btn btn-sm btn-success">Apply</button>
+                </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<h5>My Applications</h5>
+<table class="table table-striped">
+    <thead><tr><th>Company</th><th>Job</th><th>Date</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for a in applications %}
+    <tr>
+        <td>{{ a.drive.company.company_name }}</td>
+        <td>{{ a.drive.job_title }}</td>
+        <td>{{ a.application_date.strftime('%Y-%m-%d') }}</td>
+        <td>{{ a.status }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

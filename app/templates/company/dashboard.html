@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Company Dashboard</h3>
+    <a class="btn btn-primary" href="{{ url_for('company.create_drive') }}">Create Drive</a>
+</div>
+<div class="card mb-4">
+    <div class="card-body">
+        <h5>{{ company.company_name }}</h5>
+        <p class="mb-1">HR Contact: {{ company.hr_contact }}</p>
+        <p class="mb-0">Approval: <strong>{{ company.approval_status }}</strong></p>
+    </div>
+</div>
+<table class="table table-bordered">
+    <thead><tr><th>Job Title</th><th>Deadline</th><th>Status</th><th>Applicants</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for d in drives %}
+    <tr>
+        <td>{{ d.job_title }}</td>
+        <td>{{ d.application_deadline }}</td>
+        <td>{{ d.status }}</td>
+        <td>{{ applicant_counts[d.id] }}</td>
+        <td>
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('company.edit_drive', drive_id=d.id) }}">Edit</a>
+            <a class="btn btn-sm btn-outline-info" href="{{ url_for('company.drive_applications', drive_id=d.id) }}">Applications</a>
+            <form method="post" action="{{ url_for('company.close_drive', drive_id=d.id) }}" class="d-inline"><button class="btn btn-sm btn-secondary">Close</button></form>
+            <form method="post" action="{{ url_for('company.delete_drive', drive_id=d.id) }}" class="d-inline"><button class="btn btn-sm btn-danger">Delete</button></form>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Students</h3>
+<form class="row g-2 mb-3" method="get">
+    <div class="col-md-6"><input class="form-control" name="q" value="{{ q }}" placeholder="Search by name/email/id/contact"></div>
+    <div class="col-md-2"><button class="btn btn-primary">Search</button></div>
+</form>
+<div class="table-responsive">
+<table class="table table-striped">
+    <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Branch</th><th>Phone</th><th>CGPA</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for s in students %}
+    <tr>
+        <td>{{ s.id }}</td><td>{{ s.user.name }}</td><td>{{ s.user.email }}</td>
+        <td>
+            <form method="post" action="{{ url_for('admin.edit_student', student_id=s.id) }}" class="d-flex gap-1">
+                <input class="form-control form-control-sm" name="branch" value="{{ s.branch or '' }}" placeholder="Branch">
+        </td>
+        <td>
+                <input class="form-control form-control-sm" name="phone" value="{{ s.phone or '' }}" placeholder="Phone">
+        </td>
+        <td>
+                <input type="number" step="0.01" class="form-control form-control-sm" name="cgpa" value="{{ s.cgpa or '' }}" placeholder="CGPA">
+        </td>
+        <td>
+                <button class="btn btn-sm btn-info">Save</button>
+            </form>
+            <form method="post" action="{{ url_for('admin.toggle_blacklist', user_id=s.user.id) }}" class="d-inline"><button class="btn btn-sm btn-warning">Blacklist</button></form>
+            <form method="post" action="{{ url_for('admin.toggle_active', user_id=s.user.id) }}" class="d-inline"><button class="btn btn-sm btn-secondary">Activate/Deactivate</button></form>
+            <form method="post" action="{{ url_for('admin.delete_student', student_id=s.id) }}" class="d-inline"><button class="btn btn-sm btn-danger">Delete</button></form>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

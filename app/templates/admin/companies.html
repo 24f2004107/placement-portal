@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Companies</h3>
+<form class="row g-2 mb-3" method="get">
+    <div class="col-md-6"><input class="form-control" name="q" value="{{ q }}" placeholder="Search by company name"></div>
+    <div class="col-md-2"><button class="btn btn-primary">Search</button></div>
+</form>
+<div class="table-responsive">
+<table class="table table-striped">
+    <thead><tr><th>ID</th><th>Company</th><th>HR Contact</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for c in companies %}
+    <tr>
+        <td>{{ c.id }}</td>
+        <td>
+            <form method="post" action="{{ url_for('admin.edit_company', company_id=c.id) }}" class="d-flex gap-1">
+                <input class="form-control form-control-sm" name="company_name" value="{{ c.company_name }}">
+        </td>
+        <td>
+                <input class="form-control form-control-sm" name="hr_contact" value="{{ c.hr_contact }}">
+        </td>
+        <td>
+                <input class="form-control form-control-sm" name="website" value="{{ c.website or '' }}" placeholder="Website">
+                <div class="small mt-1">Status: {{ c.approval_status }}</div>
+        </td>
+        <td>
+                <button class="btn btn-sm btn-info">Save</button>
+            </form>
+            <form method="post" action="{{ url_for('admin.company_approval', company_id=c.id, status='approved') }}" class="d-inline"><button class="btn btn-sm btn-success">Approve</button></form>
+            <form method="post" action="{{ url_for('admin.company_approval', company_id=c.id, status='rejected') }}" class="d-inline"><button class="btn btn-sm btn-danger">Reject</button></form>
+            <form method="post" action="{{ url_for('admin.toggle_blacklist', user_id=c.user.id) }}" class="d-inline"><button class="btn btn-sm btn-warning">Blacklist</button></form>
+            <form method="post" action="{{ url_for('admin.delete_company', company_id=c.id) }}" class="d-inline"><button class="btn btn-sm btn-outline-danger">Delete</button></form>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

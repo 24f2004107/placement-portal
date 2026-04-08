@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Placement Drives</h3>
+<table class="table table-bordered">
+    <thead><tr><th>ID</th><th>Company</th><th>Job</th><th>Deadline</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for d in drives %}
+    <tr>
+        <td>{{ d.id }}</td><td>{{ d.company.company_name }}</td><td>{{ d.job_title }}</td><td>{{ d.application_deadline }}</td><td>{{ d.status }}</td>
+        <td>
+            <form method="post" action="{{ url_for('admin.drive_status', drive_id=d.id, status='approved') }}" class="d-inline"><button class="btn btn-sm btn-success">Approve</button></form>
+            <form method="post" action="{{ url_for('admin.drive_status', drive_id=d.id, status='rejected') }}" class="d-inline"><button class="btn btn-sm btn-danger">Reject</button></form>
+            <form method="post" action="{{ url_for('admin.drive_status', drive_id=d.id, status='closed') }}" class="d-inline"><button class="btn btn-sm btn-secondary">Close</button></form>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

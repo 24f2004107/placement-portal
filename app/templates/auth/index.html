@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="bg-shape shape-1"></div>
+<div class="bg-shape shape-2"></div>
+
+<div class="hero-section">
+    <div class="row align-items-center justify-content-center">
+        <div class="col-lg-8 text-center">
+            <h1 class="display-3 fw-bold mb-4">
+                Discover Your True <br>
+                <span class="text-gradient">Potential</span>
+            </h1>
+            <p class="lead text-muted mb-5 px-md-5">
+                Connecting talented ambitious minds with leading visionary companies. Start your journey today with PlacementPortal.
+            </p>
+            
+            <div class="row justify-content-center g-4 mt-2">
+                <div class="col-md-5">
+                    <div class="glass-card p-5 h-100 d-flex flex-column justify-content-center align-items-center">
+                        <div class="mb-4">
+                            <!-- Icon place holder -->
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                            </svg>
+                        </div>
+                        <h3 class="fw-bold mb-3">For Students</h3>
+                        <p class="text-muted mb-4">Create your profile, add skills, and apply to thousands of jobs.</p>
+                        <div class="d-flex flex-column w-100 gap-2">
+                            <a href="{{ url_for('auth.login_student') }}" class="btn btn-primary rounded-pill w-100 py-2 fw-medium">Student Login</a>
+                            <a href="{{ url_for('auth.register_student') }}" class="btn btn-outline-secondary rounded-pill w-100 py-2 fw-medium">Create Account</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-5">
+                    <div class="glass-card p-5 h-100 d-flex flex-column justify-content-center align-items-center">
+                        <div class="mb-4">
+                            <!-- Icon place holder -->
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--secondary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                            </svg>
+                        </div>
+                        <h3 class="fw-bold mb-3">For Employers</h3>
+                        <p class="text-muted mb-4">Post drives, review applications, and hire the best talent available.</p>
+                        <div class="d-flex flex-column w-100 gap-2">
+                            <a href="{{ url_for('auth.login_company') }}" class="btn btn-primary rounded-pill w-100 py-2 fw-medium">Company Login</a>
+                            <a href="{{ url_for('auth.register_company') }}" class="btn btn-outline-secondary rounded-pill w-100 py-2 fw-medium">Post a Job</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-5 pt-4">
+                <a href="{{ url_for('auth.login_admin') }}" class="text-muted text-decoration-none small">Admin Portal Access</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
